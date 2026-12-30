@@ -433,7 +433,7 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--acce
 .aitem:hover{border-color:var(--accent)}
 .aitem b{font-weight:600}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 18px}
-.facts>div>span{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.facts>div>span:first-child{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:2px}
 .pdf{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer;text-align:left;width:100%}
 .pdf:hover{border-color:var(--accent)}
 .pdf i{font:700 11px var(--f-mono);font-style:normal;background:var(--bad);color:var(--surface);border-radius:4px;padding:4px 5px;flex:none}
@@ -734,6 +734,31 @@ table.kt tr.grp td{background:var(--accent)!important;color:#fff;border-radius:8
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:8px;font-weight:600;z-index:60;max-width:calc(100% - 32px)}
 ul.list{margin:0;padding-left:20px;display:grid;gap:6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Darstellung auf allen Größen: Raster dürfen nie breiter werden als ihr Platz (lange Adr-Kürzel, Tabellenköpfe) */
+:where(main,.panel,.grid2,.card,.appbody,.appact,.f,.mbox,.mbox form,#klist){grid-template-columns:minmax(0,1fr)}
+main>*,.panel>*,.appbody>*,.appact>*{min-width:0}
+.btn.block{white-space:normal}
+h1 .mono:empty,.facts .code:empty,.facts .code:empty + br{display:none}
+.bvkarte{align-content:start}
+.steps{align-items:stretch}
+.steps span{display:grid;place-content:center}
+.steps span.past{display:block;align-content:center}
+#toast{width:max-content}
+@media (min-width:641px) and (max-width:1000px){ #alist td,#alist th{padding-inline:7px} #alist td.mono,#alist td b{white-space:normal!important;overflow-wrap:anywhere} #alist td:nth-child(-n+2){min-width:130px} }
+.shell{overflow-x:clip}
+@media screen and (max-width:620px){ .doc .ftab .fthead,.doc .ftab .ftrow{grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) 58px;gap:6px;padding-inline:6px} .doc .ftab .fthead>*,.doc .ftab .ftrow>*{min-width:0;overflow-wrap:anywhere;hyphens:auto} }
+@media screen and (max-width:640px){ .doc .sttab thead{display:none} .doc .sttab,.doc .sttab tbody,.doc .sttab tr,.doc .sttab td{display:block} .doc .sttab tr{border-bottom:1px solid var(--paper-line);padding:6px 0} .doc .sttab td{border:0;padding:2px 0;text-align:left} .doc .tbl-wrap :is(td,th){padding-inline:4px} }
+@media screen and (max-width:640px){ .tbl-wrap>table:not(.kt,.wgrid,.imraster,.sptbl,.doc table) :is(td,th){white-space:normal!important;padding-inline:4px;overflow-wrap:anywhere} .tbl-wrap>table:not(.kt,.wgrid,.imraster,.sptbl,.doc table) .mono{min-width:52px} .tbl-wrap .pill{font-size:12px;padding-inline:7px} table.kt td input:not([type=checkbox]),table.kt td select{min-width:0!important} }
+@media (max-width:640px){ #alist td.mono{white-space:normal!important} #alist td *{overflow-wrap:anywhere} table.kt td.ktlang{display:block;text-align:left} table.kt td.ktlang::before{display:block;max-width:none;margin-bottom:3px} table.kt td.ktlang *{text-align:left} }
+@media (max-width:700px){
+  input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px} /* unter 16px zoomt das iPhone beim Antippen hinein */
+  .wjob{min-height:38px}
+  .foto{margin:6px 8px 0 0}
+  .foto button{width:34px;height:34px;top:-12px;right:-12px;font-size:19px}
+}
+@media (max-width:480px){ .adrgrid{grid-template-columns:minmax(0,1fr) 96px} }
+@media (max-width:360px){ h1{font-size:26px;overflow-wrap:anywhere} .btn{white-space:normal} .row>*{min-width:0} .appbar .spst{max-width:42%;padding-inline:6px;font-size:11px} #klist{grid-template-columns:minmax(0,1fr)} table.kt b{overflow-wrap:anywhere} }
+@media screen and (max-width:620px){ .doc{grid-template-columns:minmax(0,1fr)} .doc>*{min-width:0} .doc th{white-space:normal} .doc td{overflow-wrap:anywhere;hyphens:auto} }
 </style>
 </head>
 <body>
@@ -748,7 +773,7 @@ ul.list{margin:0;padding-left:20px;display:grid;gap:6px}
     <span class="demo" id="offline" hidden style="color:var(--surface);background:var(--bad);border-color:var(--bad)">Offline</span>
     <button class="btn sm pri" id="installBtn" data-act="install" hidden>App installieren</button>
     <div class="modes" id="modes" role="group" aria-label="Ansicht"></div>
-    <div class="gsuche"><span class="lupe" aria-hidden="true"></span><input type="search" data-gq placeholder="Suchen: Kunde, Objekt, Auftrag …" aria-label="Suchen" autocomplete="off"><div class="gres" hidden></div></div>
+    <div class="gsuche"><span class="lupe" aria-hidden="true"></span><input type="search" data-gq placeholder="Kunde, Objekt, Auftrag" aria-label="Suchen" autocomplete="off"><div class="gres" hidden></div></div>
     <label class="who" for="who">Angemeldet als <select id="who"></select></label>
   </div>
   <div class="band"><div class="band-in gut"><button class="menubtn" id="menubtn" data-act="menu" aria-expanded="false" aria-controls="nav"></button><nav class="nav" id="nav" aria-label="Bereiche"></nav></div></div>
@@ -1330,7 +1355,7 @@ function renderChrome(){
   const lupe = document.querySelector('.top-in .gsuche .lupe'); if(lupe && !lupe.innerHTML) lupe.innerHTML = ico('suche');
   // Am Handy stehen Suche, Ansicht und Benutzer im aufklappbaren Menü
   const extra = `<div class="navextra">
-    ${S.mode!=='web' ? '' : `<div class="gsuche"><span class="lupe" aria-hidden="true">${ico('suche')}</span><input type="search" data-gq placeholder="Suchen: Kunde, Objekt, Auftrag …" aria-label="Suchen" autocomplete="off"><div class="gres" hidden></div></div>`}
+    ${S.mode!=='web' ? '' : `<div class="gsuche"><span class="lupe" aria-hidden="true">${ico('suche')}</span><input type="search" data-gq placeholder="Kunde, Objekt, Auftrag" aria-label="Suchen" autocomplete="off"><div class="gres" hidden></div></div>`}
     <div class="modes" role="group" aria-label="Ansicht">${document.getElementById('modes').innerHTML}</div>
     <label>Angemeldet als<select data-whosel>${document.getElementById('who').innerHTML}</select></label>
     <span class="demo" style="justify-self:start;color:#fff;border-color:rgba(255,255,255,.6)">Prototyp</span></div>`;
@@ -1973,7 +1998,7 @@ function vStoerungen(){
     <thead><tr><th>Nr.</th><th>Störung</th><th>Objekt</th><th>Einstufung</th><th>Auftrag</th><th></th></tr></thead>
     <tbody>${list.map(x => { const c = by(S.komponenten,x.kompId); if(!c) return ''; const {o} = ctx(c.anlageId); return `<tr>
       <td class="mono">#${x.nr}</td>
-      <td><b style="font-weight:600">${h(x.titel)}</b>${x.text ? `<span class="t2" style="color:var(--ink);white-space:pre-wrap">${h(x.text)}</span>` : ''}<span class="t2">${kNr(c)} ${h(tname(typOf(c)))} · ${fmt(x.datum)}${x.von ? ' · '+h(x.von) : ''}${(x.fotos||[]).length ? ` · ${x.fotos.length} Foto${x.fotos.length>1?'s':''}` : ''}</span>
+      <td class="ktlang"><b style="font-weight:600">${h(x.titel)}</b>${x.text ? `<span class="t2" style="color:var(--ink);white-space:pre-wrap">${h(x.text)}</span>` : ''}<span class="t2">${kNr(c)} ${h(tname(typOf(c)))} · ${fmt(x.datum)}${x.von ? ' · '+h(x.von) : ''}${(x.fotos||[]).length ? ` · ${x.fotos.length} Foto${x.fotos.length>1?'s':''}` : ''}</span>
         <button class="btn ghost sm" data-act="stoeredit" data-id="${x.id}" style="margin-top:4px;padding-inline:0">Bearbeiten</button></td>
       <td><span class="code">${h(o.nr)}</span> ${h(o.name)}</td>
       <td>${schwerePill(x.schwere)}</td>
@@ -2656,13 +2681,13 @@ function vBericht(A){
     });
     return `<h3 class="doc-h">${h(B.kompTitel)}</h3>` + bloecke.join('');
   };
-  const maengel = () => st_.length ? `<section><h3>${B.maengel==='oben' ? 'Festgestellte Mängel' : 'Störungen'}</h3><div class="tbl-wrap"><table><thead><tr><th>Nr.</th><th>Komponente</th><th>Beschreibung</th><th>Einstufung</th></tr></thead>
+  const maengel = () => st_.length ? `<section><h3>${B.maengel==='oben' ? 'Festgestellte Mängel' : 'Störungen'}</h3><div class="tbl-wrap"><table class="sttab"><thead><tr><th>Nr.</th><th>Komponente</th><th>Beschreibung</th><th>Einstufung</th></tr></thead>
       <tbody>${st_.map(x => { const c = by(S.komponenten,x.kompId); return `<tr><td class="mono">${x.nr==='neu' ? 'neu' : '#'+x.nr}</td><td>${c ? kNr(c)+' '+h(tname(typOf(c))) : ''}</td><td><b>${h(x.titel)}</b>${x.text ? `<br><span style="white-space:pre-wrap">${h(x.text)}</span>` : ''}${(x.fotos||[]).length ? `<div class="stbilder">${x.fotos.map(f => `<img src="${f}" alt="Foto zur Störung">`).join('')}</div>` : ''}</td><td>${h(x.schwere)}</td></tr>`; }).join('')}</tbody></table></div></section>` : '';
   const kundeTxt = `${h(k.name)}<br>${h(k.adresse||'')}${k.adresse && k.ort ? '<br>' : ''}${h(k.ort||'')}`;
   const objTxt = `${h(o.name)}<br>${h(o.adresse||'')}${o.adresse && o.ort ? '<br>' : ''}${h(o.ort||'')}`;
   const techTxt = `Gundermann GmbH<br>${h(techNames(A.techIds))}`;
   const meta = B.kopf==='tabelle'
-    ? `<div class="bkopf-tab"><div class="bk-zeile">Bericht vom ${fmt(pTag)} | Auftragsnummer: ${h(A.nr)} | Objektnummer: ${h(o.nr)}</div>
+    ? `<div class="bkopf-tab"><div class="bk-zeile">Bericht vom ${fmt(pTag)} | Auftragsnummer: ${h(A.nr)}${o.nr ? ` | Objektnummer: ${h(o.nr)}` : ''}</div>
         <table><thead><tr><th>Kunde</th><th>Standort der Anlage</th><th>Durchgeführt von</th></tr></thead><tbody><tr><td>${kundeTxt}</td><td>${objTxt}</td><td>${techTxt}</td></tr></tbody></table></div>`
     : B.kopf==='leiste'
     ? `<div class="bkopf-leiste"><div><span>Kunde</span>${kundeTxt}</div><div><span>Objekt ${h(o.nr)}</span>${objTxt}</div><div><span>Auftrag</span>${h(A.nr)}<br>${fmt(pTag)}<br>${h(techNames(A.techIds))}</div></div>`
@@ -2713,7 +2738,7 @@ function myJobs(){
 function appShell(bar, body, foot){
   return `<div class="appwrap">${bar}<div class="appbody">${body}</div>${foot ? `<div class="appact">${foot}</div>` : ''}</div>`;
 }
-const appBar = (title, sub, back) => `<div class="appbar">${back ? `<button data-act="appback" data-v="${back}" aria-label="Zurück">‹</button>` : ''}<div><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</div>${speicherHtml()}</div>`;
+const appBar = (title, sub, back) => `<div class="appbar">${back ? `<button data-act="appback" data-v="${back}" aria-label="Zurück">‹</button>` : ''}<div><b>${title}</b>${sub ? `<small>${sub.replace(/ · $/, '')}</small>` : ''}</div>${speicherHtml()}</div>`;
 /* Speicheranzeige in der App: grün gespeichert, gelb ohne Netz (trotzdem auf dem Handy gespeichert), rot bei Fehler */
 function speicherHtml(){
   const z = UI.spZ; if(!z) return `<span class="spst" id="spst" role="status" aria-live="polite"></span>`;
@@ -2819,7 +2844,7 @@ function vApp(){
     return appShell(appBar(A.nr, `${done} von ${ks.length} geprüft · ${h(o.nr)}`, 'liste'),
       info + `<div class="prog"><i style="width:${ks.length ? done/ks.length*100 : 0}%"></i></div>
       <div class="card" style="gap:8px">
-        <input type="search" id="appq" data-in="appq" value="${h(UI.app.q||'')}" placeholder="Suchen: Nummer, Typ, Standort oder S/N" aria-label="Komponenten suchen">
+        <input type="search" id="appq" data-in="appq" value="${h(UI.app.q||'')}" placeholder="Nummer, Typ, Standort, S/N" aria-label="Komponenten suchen">
         <div class="row"><button class="btn sm" data-act="appgrp" data-v="alle-zu">Alle Gruppen zuklappen</button><button class="btn sm" data-act="appgrp" data-v="alle-auf">Alle aufklappen</button></div>
       </div>
       <div id="klist" style="display:grid;gap:14px">${appKompList(A)}</div>`,
@@ -3034,9 +3059,9 @@ function stoerPanel(aid){
   const list = S.stoerungen.filter(x => ids.has(x.kompId) && x.status==='offen').sort((a,b) => a.datum < b.datum ? 1 : -1);
   if(!list.length) return '';
   return `<section class="panel" style="border-color:var(--bad)"><div class="panel-h"><h2>Offene Störungen an dieser Anlage</h2><span class="pill bad">${list.length}</span></div>
-    <div class="tbl-wrap"><table><tbody>${list.map(x => { const c = by(S.komponenten, x.kompId); return `<tr>
+    <div class="tbl-wrap"><table><thead><tr><th>Nr.</th><th>Störung</th><th>Einstufung</th><th></th></tr></thead><tbody>${list.map(x => { const c = by(S.komponenten, x.kompId); return `<tr>
       <td class="mono">#${x.nr}</td>
-      <td><b style="font-weight:600">${h(x.titel)}</b>${x.text ? `<span class="t2" style="color:var(--ink);white-space:pre-wrap">${h(x.text)}</span>` : ''}<span class="t2">${kNr(c)} ${h(tname(typOf(c)))} · ${fmt(x.datum)}${x.von ? ' · '+h(x.von) : ''}${x.auftragNr ? ' · '+h(x.auftragNr) : ''}</span></td>
+      <td class="ktlang"><b style="font-weight:600">${h(x.titel)}</b>${x.text ? `<span class="t2" style="color:var(--ink);white-space:pre-wrap">${h(x.text)}</span>` : ''}<span class="t2">${kNr(c)} ${h(tname(typOf(c)))} · ${fmt(x.datum)}${x.von ? ' · '+h(x.von) : ''}${x.auftragNr ? ' · '+h(x.auftragNr) : ''}</span></td>
       <td>${schwerePill(x.schwere)}</td>
       <td><div class="row" style="flex-wrap:nowrap;gap:4px"><button class="btn sm" data-act="stoeredit" data-id="${x.id}">Bearbeiten</button><button class="btn sm" data-act="sfix" data-id="${x.id}">Behoben</button></div></td></tr>`; }).join('')}</tbody></table></div></section>`;
 }
@@ -3087,7 +3112,7 @@ function kontaktWahl(aid, name, tel){
   return `<label class="f" for="kpw">Gespeicherter Ansprechpartner<select id="kpw" data-kpw="${h(aid)}"><option value="">Selbst eintragen</option>${l.map((x, j) => `<option value="${j}" ${j===i?'selected':''}>${h([x.name, x.tel].filter(Boolean).join(' · '))}</option>`).join('')}</select></label>`;
 }
 function kontaktFelder(name, tel, aid){
-  return `<div id="kpbox" style="display:grid;gap:12px">${aid ? kontaktWahl(aid, name, tel) : ''}<div class="fgrid"><label class="f" for="kpn">Ansprechpartner vor Ort<input id="kpn" name="ansp" value="${h(name||'')}" placeholder="z. B. Hausmeister Herr Müller" autocomplete="off"></label>
+  return `<div id="kpbox" style="display:grid;gap:12px">${aid ? kontaktWahl(aid, name, tel) : ''}<div class="fgrid"><label class="f" for="kpn">Ansprechpartner vor Ort<input id="kpn" name="ansp" value="${h(name||'')}" placeholder="z. B. Herr Müller" autocomplete="off"></label>
     <label class="f" for="kpt">Telefon<input id="kpt" name="tel" type="tel" value="${h(tel||'')}" placeholder="z. B. 06392 123456" autocomplete="off"></label></div></div>`;
 }
 /* Abgelegter Bericht: so, wie er verschickt wurde; ältere Stände ohne Ablage werden wie bisher neu aufgebaut */
