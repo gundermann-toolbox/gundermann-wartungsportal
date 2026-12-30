@@ -39,3 +39,7 @@ Importierte Daten bleiben nur im Browser des jeweiligen Geräts (IndexedDB) und 
 - Offline-Modus der App mit Abgleich
 - Echte PDF-Erzeugung und E-Mail-Versand über den eigenen Mailserver
 - Straßenkarte mit genauer Adresse, QR-Scan mit der Handykamera
+
+## Aufbau
+
+Das Programm ist auf mehrere Dateien verteilt: `index.html` (Grundgerüst), `stil.css` (Aussehen) und die `.js`-Dateien (Programm und Daten). Bitte nicht wieder in eine Datei zusammenführen und die Reihenfolge der `<script>`-Zeilen beibehalten. Neue Dateien auch in `sw.js` bei `GRUNDDATEIEN` eintragen.

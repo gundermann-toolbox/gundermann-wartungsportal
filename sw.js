@@ -2,8 +2,8 @@
    Seite: erst Netz (für Updates), bei fehlendem Netz aus dem Speicher.
    Bibliotheken, Schriften, Symbole: aus dem Speicher, im Hintergrund aktualisiert.
    Kartenkacheln werden nicht gespeichert (Karte braucht Internet). */
-const VERSION = 'gm-wartung-90';
-const GRUNDDATEIEN = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './favicon-32.png', './briefbogen.jpg'];
+const VERSION = 'gm-wartung-91';
+const GRUNDDATEIEN = ['./', './index.html', './stil.css', './logo.js', './grundlagen.js', './daten-checklisten.js', './grundlagen-2.js', './daten-speicher.js', './oberflaeche.js', './buero-start-planung.js', './buero-kunden-auftraege.js', './administration.js', './it-einrichtung.js', './wartungsbericht.js', './techniker-app.js', './dialoge.js', './import-foxtag.js', './daten-demo.js', './import-foxtag-2.js', './ereignisse-start.js', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './favicon-32.png', './briefbogen.jpg'];
 const FREMDE_QUELLEN = ['https://cdnjs.cloudflare.com/', 'https://fonts.googleapis.com/', 'https://fonts.gstatic.com/'];
 
 self.addEventListener('install', e => {
@@ -27,6 +27,18 @@ async function erstNetz(req){
   }
 }
 
+/* Eigene Programmteile: wie die Seite zuerst aus dem Netz, damit Seite und Teile zusammenpassen */
+async function netzZuerstDatei(req){
+  const cache = await caches.open(VERSION);
+  try{
+    const antwort = await Promise.race([fetch(req.url, {cache: 'no-cache', credentials: 'same-origin'}), new Promise((_, rej) => setTimeout(() => rej(new Error('zu langsam')), 4000))]);
+    if(antwort.ok) cache.put(req, antwort.clone());
+    return antwort;
+  }catch(err){
+    return (await cache.match(req)) || Response.error();
+  }
+}
+
 async function erstSpeicher(req){
   const cache = await caches.open(VERSION);
   const gespeichert = await cache.match(req);
@@ -39,6 +51,7 @@ self.addEventListener('fetch', e => {
   if(req.method !== 'GET') return;
   const url = new URL(req.url);
   if(req.mode === 'navigate' && url.origin === location.origin) { e.respondWith(erstNetz(req)); return; }
+  if(url.origin === location.origin && /\.(js|css)$/.test(url.pathname)) { e.respondWith(netzZuerstDatei(req)); return; }
   if(url.origin === location.origin && !url.pathname.endsWith('daten.bin')) { e.respondWith(erstSpeicher(req)); return; }
   if(FREMDE_QUELLEN.some(q => req.url.startsWith(q))) { e.respondWith(erstSpeicher(req)); return; }
 });
